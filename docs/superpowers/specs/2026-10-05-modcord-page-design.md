@@ -8,7 +8,12 @@ hero with a glowing chat preview, and a chat mock that follows the light/dark
 theme). The examples are now four, shown as a vertical list of card tabs beside
 the chat, and not all are real captures: the last two are labelled "Recreated" or
 "Illustrative" and the section intro says so. Read sections 4 and 5 with that in
-mind.
+mind. Also superseded since: the hero chat mock (`hero-mock.tsx`) and the closing
+invite section were removed, so there is no `hero-mock.tsx` and the page ends
+with the retention table; the invite button points at the `/modcord/invite`
+redirect rather than the Discord URL; and the Cloudflare/OpenNext preview step
+in section 10 is gone now that the site is on Vercel (use `npm run build` and
+`npm run start`).
 
 ## 1. Intent
 
@@ -164,7 +169,7 @@ The policy must not get ahead of reality. Before the legal pages go live:
 
 The repo has no test suite. Verification is:
 - `npm run lint` and `npm run build` pass.
-- `npm run preview` (OpenNext) loads all three routes; check light and dark themes, phone width, keyboard navigation, and reduced-motion.
+- `npm run build` then `npm run start` (originally `npm run preview` on OpenNext) loads all three routes; check light and dark themes, phone width, keyboard navigation, and reduced-motion.
 - Click through: card on `/projects` → landing page → Privacy → Terms → back; footer links; sitemap lists the routes.
 - Compare the rendered retention table against the README by eye.
 - Privacy check: a script kept outside the repo builds a forbidden-token list from the source exports (every username, display name, user ID, `<@...>` mention, and every member, game-server or community name appearing in message or reason text), then searches `lib/data/modcord-examples.ts` and the built `.next/` output for each token. It must find none.

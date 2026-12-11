@@ -1,6 +1,9 @@
 # Minecraft mods and plugins page: design
 
-Status: draft for review. Nothing in this spec has been implemented.
+Status: implemented. This is the original design record; the code in `lib/modrinth.ts` and `components/site/minecraft-*.tsx` is the source of truth where they differ. Known differences:
+- Cards now show a Modrinth-style supported-versions label ("MC 1.19–1.21.8"), built by `formatGameVersions` from Modrinth's release list; section 3's "game versions are not shown" and the section 6 call on it are superseded.
+- The site now deploys on Vercel; the Cloudflare/OpenNext constraints in section 5 no longer apply.
+- Section headings use `SectionHeader`, and cards use the shared `GlowCard`, not the `projects-section.tsx` accent code.
 
 ## 1. Intent
 
@@ -83,9 +86,9 @@ Heading in the style of the Projects page (`SectionHeading` with a badge and gra
 ## 5. Constraints
 - **Next.js:** non-standard version; read `node_modules/next/dist/docs/` (especially `08-caching.md` and `cacheLife.md`) before writing routing or caching code.
 - **Cache Components rules:** no segment config such as `dynamic` or `revalidate` exports; short-lived caches (`expire` under 5 minutes) become dynamic holes. `minutes` has `expire` of 1 hour, so the page stays prerendered.
-- **Cloudflare via OpenNext:** the Next version is pinned to 16.3.x. Verify with `npm run preview` (build output alone has not caught request-time failures before).
-- **Images:** icons are hosted on `cdn.modrinth.com`. There is no CSP in `public/_headers`. Whether to use `next/image` (needs `images.remotePatterns`, and image optimization behaves differently on Workers) or a plain `<img>` is left to the builder; a plain `<img>` with explicit width/height is acceptable.
-- **No tests exist** in this repo. Verification is `npm run lint`, `npm run build`, `npm run preview` and a visual check in light and dark mode at phone, tablet and desktop widths.
+- **Hosting (historical):** this was written for Cloudflare via OpenNext, with Next pinned to 16.3.x and `npm run preview` as the check. The site has since moved to Vercel and Next is on 16.4.6+ with caret ranges; there is no preview script.
+- **Images:** icons are hosted on `cdn.modrinth.com`. The built card uses a plain `<img>` with explicit width/height (no `next/image`, so no `images.remotePatterns` is needed).
+- **No tests exist** in this repo. Verification is `npm run lint`, `npm run build` (then `npm run start`) and a visual check in light and dark mode at phone, tablet and desktop widths.
 - Follow existing conventions: `cn()`, the `@/` aliases, `lib/data/` for content, no new dependencies.
 
 ## 6. Calls I made (owner, please check)

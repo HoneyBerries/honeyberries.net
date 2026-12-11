@@ -1,3 +1,5 @@
+> **Historical document.** This plan was executed in October 2026 and is kept as a record. It targets Next.js 16.3.6 and a Cloudflare/OpenNext deployment (`npm run preview`), and it creates files that were later removed or reworked (for example `hero-mock.tsx`). The site now runs on Vercel with Next 16.4.6+. Treat `CLAUDE.md` and the code as current; do not follow these steps as-is.
+
 # Modcord Page, Privacy Policy and Terms Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
