@@ -1,6 +1,10 @@
 import { A, LegalPage, LI, P, UL, type LegalSectionData } from "@/components/legal/legal-page"
 import { RetentionTable } from "@/components/modcord/retention-table"
-import { LEGAL_UPDATED, LEGAL_UPDATED_ISO } from "@/lib/data/modcord"
+import {
+  LEGAL_UPDATED,
+  PRIVACY_UPDATED,
+  PRIVACY_UPDATED_ISO,
+} from "@/lib/data/modcord"
 import { MODCORD_CONTACT_EMAIL, MODCORD_REPO_URL } from "@/lib/data/site"
 import { pageMetadata } from "@/lib/metadata"
 
@@ -85,15 +89,20 @@ const sections: LegalSectionData[] = [
       <>
         <UL>
           <LI>
-            <strong>AI provider.</strong> W&amp;B Inference, operated by
-            CoreWeave, receives what section 3 lists and returns a decision.
-            Their policy is{" "}
+            <strong>AI provider.</strong> CoreWeave receives what section 3
+            lists and returns a decision. It{" "}
+            <A href="https://docs.coreweave.com/products/inference/serverless/privacy-and-security">
+              states
+            </A>{" "}
+            that it does not use prompts or responses to train models, and does
+            not store them during normal operation. Error logs may keep
+            fragments for up to 14 days. Their broader{" "}
             <A href="https://docs.coreweave.com/policies/terms-of-service/privacy-policy">
-              here
-            </A>
-            . I do not control what they do with that content, and the
-            documents I could find do not say whether they keep prompts or use
-            them for training. Please do not assume they do not.
+              privacy policy
+            </A>{" "}
+            and <A href="https://site.wandb.ai/terms/">service terms</A> allow
+            some use of customer data to improve their services. I do not
+            control what they do with that content.
           </LI>
           <LI>
             <strong>Database hosting.</strong> Microsoft Azure (Azure Database
@@ -227,8 +236,8 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Modcord Privacy Policy"
-      updated={LEGAL_UPDATED}
-      updatedIso={LEGAL_UPDATED_ISO}
+      updated={PRIVACY_UPDATED}
+      updatedIso={PRIVACY_UPDATED_ISO}
       summary={
         <>
           <p>Modcord reads messages to moderate them but does not store them.</p>
@@ -247,6 +256,10 @@ export default function PrivacyPage() {
       }
       sections={sections}
       changes={[
+        {
+          date: PRIVACY_UPDATED,
+          note: "Updated what the AI provider says about training and keeping prompts.",
+        },
         {
           date: LEGAL_UPDATED,
           note: "First version of this policy for the hosted bot.",

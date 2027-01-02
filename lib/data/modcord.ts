@@ -84,3 +84,5 @@ export const features = [
 
 export const LEGAL_UPDATED = "October 5, 2026"
 export const LEGAL_UPDATED_ISO = "2026-10-05"
+export const PRIVACY_UPDATED = "January 1, 2027"
+export const PRIVACY_UPDATED_ISO = "2027-01-01"
